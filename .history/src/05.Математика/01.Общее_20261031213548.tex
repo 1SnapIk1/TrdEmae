@@ -1,0 +1,292 @@
+\subsection{Интересные факты из жизни}
+Количество остовных деревьев в полном графе равно $n^{n - 2}$. \\
+Перебор подмасок маски \texttt{m}: \texttt{s = (s - 1) \& m} \\
+Код Грея: $g(n) = n \oplus (n \gg 1)$ \\
+
+\lstinputlisting[language=C++]{src/05.Математика/binary_input.cpp}
+
+Пусть $p$ --- простое число. Тогда $(p - 1)! \equiv -1 \pmod p$. \\
+Если сравнение $a_nx^n + \ldots + a_1x + a_0 \equiv 0 \pmod p$ степени $n$ по простому модулю $p$ имеет более $n$ различных решений, то все коэффициенты $a_0, a_1, \ldots, a_n$ кратны $p$. \\
+
+\subsubsection{Радиус вписанной и описанной окружностей}
+
+Радиус описанной окружности треугольника:
+$R = \frac{a \cdot b \cdot c}{4 \cdot S}$
+
+Радиус описанной окружности правильного многоугольника:
+$R = \frac{a}{2 \cdot \sin \left(\frac{180^\circ}{n}\right)}$
+
+Радиус вписанной окружности треугольника:
+$r = \frac{S}{p}$, где $p$ --- полупериметр.
+
+\subsubsection{Объём и площадь геометрических фигур}
+
+\textbf{Шар}:
+
+$$S = 4 \cdot \pi R^2,\ V = \frac{4}{3} \pi \cdot R^3$$
+
+Площадь шарового пояса (сегмента) высотой $h$: $S = 2 \cdot \pi \cdot R \cdot h$.
+
+Площадь полной поверхности шарового сектора ($r$ --- радиус основания шапки):
+$$S = 2 \cdot \pi \cdot R \cdot \left(R + \frac{r}{2} - \sqrt{R^2 - r^2}\right)$$
+
+Объём шарового сегмента высотой $h$:
+$$V = \frac{1}{3} \cdot \pi \cdot h^2 \cdot (3 \cdot R - h)$$
+
+Объём шарового сектора ($h$ --- высота шапки):
+$$V = \frac{2}{3} \cdot \pi \cdot R^2 \cdot h$$
+
+Объём шарового слоя ($R$, $r$ --- радиусы оснований):
+$$V = \frac{1}{6} \cdot \pi \cdot h \cdot (3R^2 + 3r^2 + h^2)$$
+
+\textbf{Правильный треугольник}:
+
+$$S = \frac{\sqrt{3}}{4} \cdot a^2$$
+
+\textbf{Конус}:
+
+$$S = \pi \cdot r \cdot l + \pi \cdot r^2,\ V = \frac{h}{3} \cdot \pi \cdot r^2$$
+
+\textbf{Усечённый конус}:
+
+$$V = \frac{1}{3}\pi \cdot h \cdot (R^2 + R \cdot r + r^2)$$
+
+\textbf{Правильная пирамида}:
+
+$$S_{\text{бок}} = \frac{1}{2} \cdot P \cdot L,\ \text{где $P$ --- периметр основания, $L$ --- апофема.}$$
+
+\textbf{Правильный тетраэдр}:
+
+$$V = \frac{a^3 \cdot \sqrt{2}}{12}$$
+
+\textbf{Пирамида}:
+
+$$V = \frac{1}{3} \cdot S \cdot h$$
+
+Объём усечённой пирамиды:
+$$V = \frac{1}{3} \cdot h \cdot \left(S_{\text{ниж}} + \sqrt{S_{\text{ниж}} \cdot S_{\text{верх}}} + S_{\text{верх}}\right)$$
+
+\textbf{Тор}:
+
+$$V = 2 \cdot \pi^2 \cdot R \cdot r^2,\ S = 4 \cdot \pi^2 \cdot R \cdot r$$
+
+\subsubsection{Тригонометрия}
+
+$$\sin{\alpha} + \sin{\beta} = 2 \cdot \sin{\frac{\alpha + \beta}{2}} \cdot \cos{\frac{\alpha - \beta}{2}}$$
+$$\sin{\alpha} - \sin{\beta} = 2 \cdot \sin{\frac{\alpha - \beta}{2}} \cdot \cos{\frac{\alpha + \beta}{2}}$$
+
+$$\cos{\alpha} + \cos{\beta} = 2 \cdot \cos{\frac{\alpha + \beta}{2}} \cdot \cos{\frac{\alpha - \beta}{2}}$$
+$$\cos{\alpha} - \cos{\beta} = - 2 \cdot \sin{\frac{\alpha + \beta}{2}} \cdot \sin{\frac{\alpha - \beta}{2}}$$
+
+$$\sin{(\alpha + \beta)} = \sin{\alpha} \cdot \cos{\beta} + \cos{\alpha} \cdot \sin{\beta}$$
+$$\sin{(\alpha - \beta)} = \sin{\alpha} \cdot \cos{\beta} - \cos{\alpha} \cdot \sin{\beta}$$
+
+$$\cos{(\alpha + \beta)} = \cos{\alpha} \cdot \cos{\beta} - \sin{\alpha} \cdot \sin{\beta}$$
+$$\cos{(\alpha - \beta)} = \cos{\alpha} \cdot \cos{\beta} + \sin{\alpha} \cdot \sin{\beta}$$
+
+$$\sin{\alpha} \cdot \sin{\beta} = \frac{\cos{(\alpha - \beta)} - \cos{(\alpha + \beta)}}{2}$$
+
+$$\sin{\alpha} \cdot \cos{\beta} = \frac{\sin{(\alpha - \beta)} + \sin{(\alpha + \beta)}}{2}$$
+
+$$\cos{\alpha} \cdot \cos{\beta} = \frac{\cos{(\alpha - \beta)} + \cos{(\alpha + \beta)}}{2}$$
+
+Для чётного $n$:
+
+$$\cos^n \alpha = \frac{C_n^{n/2}}{2^n} + \frac{1}{2^{n-1}} \cdot \sum_{k=0}^{\frac{n}{2} - 1} C_n^k \cdot \cos{((n-2k) \cdot \alpha)}$$
+
+$$\sin^n \alpha = \frac{C_n^{n/2}}{2^n} + \frac{1}{2^{n-1}} \cdot \sum_{k=0}^{\frac{n}{2} - 1} (-1)^{\frac{n}{2} - k} \cdot C_n^k \cdot \cos{((n-2k) \cdot \alpha)}$$
+
+Для нечётного $n$:
+
+$$\sin^n \alpha = \frac{1}{2^{n-1}} \cdot \sum_{k=0}^{\frac{n-1}{2}} (-1)^{\frac{n-1}{2} - k} \cdot C_n^k \cdot \sin{((n-2k) \cdot \alpha)}$$
+
+$$\cos^n \alpha = \frac{1}{2^{n-1}} \cdot \sum_{k=0}^{\frac{n-1}{2}} C_n^k \cdot \cos{((n-2k) \cdot \alpha)}$$
+
+\subsubsection{Таблица интегралов}
+\providecommand{\dx}{\hspace{2pt}dx}
+
+\noindent\begin{minipage}{\columnwidth}
+	\begin{multicols}{2}
+		$$\int \frac{1}{x}\dx = \ln |x|$$
+
+		$$\int a^x \dx = \frac{1}{\ln a} a^x$$
+
+		$$\int \ln x \dx = x \ln x - x$$
+
+		$$\int \tan x \dx = \ln |\sec x|$$
+
+		$$\int \sec x \dx = \ln |\sec x + \tan x|$$
+
+		$$\int \sec^2 x \dx = \tan x$$
+
+		$$\int \sec x \tan x \dx = \sec x$$
+
+		$$\int \frac{a}{a^2+x^2}\dx = \tan^{-1}\frac{x}{a}$$
+
+		$$\int \frac{a}{a^2-x^2}\dx = \frac{1}{2}\ln\left|\frac{x+a}{x-a}\right|$$
+
+		$$\int \frac{1}{\sqrt{a^2-x^2}} \dx = \sin^{-1} \frac{x}{a}$$
+
+		$$\int \frac{a}{x \sqrt{x^2-a^2}} \dx = \sec^{-1} \frac{x}{a}$$
+
+		$$\begin{aligned}
+		\int \frac{\dx}{\sqrt{x^2-a^2}} &= \cosh^{-1} \frac{x}{a} \\
+		&= \ln (x+\sqrt{x^2-a^2})
+		\end{aligned}$$
+
+		$$\begin{aligned}
+		\int \frac{\dx}{\sqrt{x^2+a^2}} &= \sinh^{-1} \frac{x}{a} \\
+		&= \ln (x+\sqrt{x^2+a^2})
+		\end{aligned}$$
+
+		$$\begin{aligned}
+		\int \sqrt{1-x^2} \dx &= \frac{1}{2} x\sqrt{1-x^2} \\
+		&\quad + \frac{1}{2} \arcsin x
+		\end{aligned}$$
+	\end{multicols}
+\end{minipage}
+
+\subsubsection{Таблица производных}
+
+\noindent\begin{minipage}{\columnwidth}
+	\begin{multicols}{2}
+		$$\arcsin(x)' = \frac{1}{\sqrt{1-x^2}}$$
+
+		$$\arccos(x)' = \frac{-1}{\sqrt{1-x^2}}$$
+
+		$$\arctan(x)' = \frac{1}{1+x^2}$$
+
+		$$\operatorname{arcctg}(x)' = \frac{-1}{1+x^2}$$
+
+		$$\log_a(x)' = \frac{1}{x \cdot \ln(a)}$$
+
+		$$(a^x)' = a^x \cdot \ln(a)$$
+	\end{multicols}
+\end{minipage}
+
+\subsubsection{Линейные уравнения по модулю}
+
+Уравнение: $a \cdot x \equiv b \pmod n$. Разрешимо тогда и только тогда, когда $g = \gcd(a, n)$ делит $b$; в этом случае делим $a$, $b$, $n$ на $g$.
+
+$$a' \cdot x \equiv b' \pmod{n'},\ x_i = x' + i \cdot n' \pmod n,\ i = 0, \ldots, g - 1,$$
+где $x'$ --- решение сокращённого уравнения по модулю $n'$.
+
+\subsubsection{Числа Каталана}
+
+Числа Каталана:
+
+$$C_n = \sum_{k = 0}^{n-1} C_k \cdot C_{n-1-k},\ C_n = \frac{1}{n+1} \cdot C_{2n}^{n}$$
+
+$n$-е число Каталана равно количеству:
+\begin{itemize}
+	\item полных бинарных деревьев (у каждой вершины 0 или 2 сына) с $n+1$ неразличимыми листьями;
+	\item триангуляций выпуклого $(n+2)$-угольника;
+	\item способов соединить $2n$ точек на окружности $n$ непересекающимися хордами;
+	\item неизоморфных упорядоченных полных бинарных деревьев с $n$ внутренними вершинами (имеющими хотя бы одного сына);
+	\item перестановок длины $n$, сортируемых стеком (то есть не существует индексов $i < j < k$ таких, что $a_k < a_i < a_j$);
+	\item непересекающихся разбиений множества из $n$ элементов;
+	\item способов покрыть лесенку высоты $n$ ровно $n$ прямоугольниками.
+\end{itemize}
+
+\subsubsection{Числа Стирлинга}
+
+\begin{enumerate}
+	\item Число Стирлинга первого рода: количество перестановок длины $n$ с ровно $k$ циклами.
+	$$|s_{n, k}| = |s_{n-1, k-1}| + (n-1) \cdot |s_{n-1, k}|,\ s_{n, n} = 1,\ |s_{n, 1}| = (n-1)!$$
+	\item Число Стирлинга второго рода: количество способов разбить множество из $n$ элементов на $k$ непустых подмножеств.
+	$$S_{n, k} = S_{n-1, k-1} + k \cdot S_{n-1, k},\ S_{n, k} = \frac{1}{k!} \cdot \sum_{j=0}^{k} (-1)^{k-j} \cdot C_k^j \cdot j^n$$
+\end{enumerate}
+
+\subsubsection{Лемма Бернсайда}
+
+Используется для подсчёта различных раскрасок с точностью до симметрий (поворотов, отражений и т.д.).
+
+Пусть $G$ --- множество всех допустимых симметрий, а $|G|$ --- их количество. Для каждой симметрии $g$ обозначим через
+$|\operatorname{Fix}(g)|$ количество раскрасок, которые не меняются после её применения. Тогда:
+\[
+N = \frac{1}{|G|}\sum_{g \in G} |\operatorname{Fix}(g)|
+\]
+
+Если раскрашиваем $n$ позиций в $k$ цветов, а симметрию $g$ можно записать в виде перестановки, которая имеет $c(g)$ циклов, то:
+\[
+N = \frac{1}{|G|}\sum_{g \in G} k^{c(g)}
+\]
+
+\subsubsection{Бином. коэффициенты}
+
+\noindent\begin{minipage}{\columnwidth}
+	\begin{multicols}{2}
+		$$\sum_{k=0}^{n} C_{n}^{k} = 2^n$$
+
+		$$\sum_{m=0}^{n} C_{m}^{k} = C_{n+1}^{k+1}$$
+
+		$$\sum_{k=0}^{m} C_{n+k}^{k} = C_{n+m+1}^{m}$$
+
+		$$\sum_{k=0}^{n} (C_{n}^{k})^2 = C_{2n}^{n}$$
+
+		$$\sum_{k=1}^{n} k \cdot C_{n}^{k} = n \cdot 2^{n-1}$$
+
+		$$\sum_{k=0}^{n} C_{n-k}^{k} = F_{n+1}$$
+	\end{multicols}
+\end{minipage}
+
+\subsubsection{Формулы}
+
+Геометрическая прогрессия: $b_n = b_1 q^{n - 1}$
+$$
+S_n = \frac{b_1 (1 - q^n)}{1 - q}\ \text{при } q \neq 1;\ S = \frac{b_1}{1 - q}\ \text{при } |q| < 1
+$$
+
+Формула Пика:
+$$S_{\text{многоугольника}} = I + \frac{B}{2} - 1,$$
+где $I$ --- число целых точек строго внутри, $B$ --- число целых точек на границе.
+
+Числа Белла:
+$$B_{n+1} = \sum_{k=0}^{n}{C_n^k \cdot B_k},\ B_n = \sum_{k=1}^{n}{S_{n,k}}$$
+
+Китайская теорема об остатках:
+$$x \equiv \sum_{i=1}^{n}{q_i \cdot M_i \cdot M^{-1}_i} \pmod M$$
+где $x \equiv q_i \pmod{p_i}$, $p_i$ попарно взаимно просты, $M = \prod p_i$, $M_i = \frac{M}{p_i}$, $M^{-1}_i$ --- обратный к $M_i$ по модулю $p_i$.
+
+Нахождение всех обратных элементов по простому модулю $p$:
+$$r[i] = - \left\lfloor \frac{p}{i} \right\rfloor \cdot r[p \bmod i] \pmod p$$
+
+Суммы рядов:
+
+$$\sum_{k=0}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}$$
+
+$$\sum_{k=0}^{n} k^3 = \frac{n^2(n+1)^2}{4}$$
+
+$$\sum_{k=0}^{n} k \cdot x^k = \frac{x - (n+1) \cdot x^{n+1} + n \cdot x^{n+2}}{(x-1)^2}$$
+
+Квадратный корень (метод Ньютона): $$x_{i+1} = \frac{x_i + \frac{n}{x_i}}{2}$$
+
+Формулы Эйлера:
+\begin{itemize}
+	\item Если $G = (V, E)$ --- связный планарный граф с $F$ гранями, то $V - E + F = 2$.
+	\item Если $G = (V, E)$ --- планарный граф и $V \ge 3$, то $E \le 3V - 6$.
+\end{itemize}
+
+Формула Симпсона:
+$$\int_a^b f(x)\, dx \approx \frac{b-a}{6} \cdot \left(f(a) + 4 \cdot f \left(\frac{a+b}{2} \right) + f(b) \right)$$
+
+Теорема Люка ($p$ --- простое, $n_i$, $m_i$ --- цифры в $p$-ичной системе счисления):
+$$C_{n}^{m} \equiv \prod_{i=0}^{k-1} C_{n_i}^{m_i} \pmod p$$
+
+Критерий Эйлера ($p$ --- нечётное простое, $\gcd(p, a) = 1$):
+$$
+a^{\frac{p-1}{2}} \equiv
+\begin{cases}
+\phantom{-}1, & \text{если $a$ --- квадратичный вычет,}\\
+-1, & \text{иначе}
+\end{cases}
+\pmod p
+$$
+
+\subsubsection{Пифагоровы тройки}
+
+\noindent\begin{minipage}{\columnwidth}
+    Примитивные тройки: $a = m^{2} - n^{2},\ b = 2mn,\ c = m^{2} + n^{2}$, где $m > n$, $\gcd(m, n) = 1$, $m - n$ нечётно.
+
+    Все тройки (с точностью до перестановки $a$ и $b$): $a = k \cdot (m^{2} - n^{2}),\ b = k \cdot 2mn,\ c = k \cdot (m^{2} + n^{2})$, где $m, n, k$ --- натуральные числа, $m > n$, $m - n$ нечётно, $\gcd(m, n) = 1$.
+\end{minipage}

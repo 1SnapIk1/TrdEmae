@@ -1,0 +1,49 @@
+\paragraph{Порядок обработки.}
+Разобьём левые границы запросов на блоки размера $B \approx \sqrt n$.
+Внутри каждого блока отсортируем запросы по правой границе. Тогда при
+переходе к следующему запросу правая граница в пределах блока в основном
+движется только вправо, а левая меняется не более чем на $O(B)$.
+
+\begin{minted}{cpp}
+struct Query {
+    int l, r, id; // включительные границы, индекс ответа
+};
+
+int blockSize = max(1, (int)sqrt(n));
+sort(queries.begin(), queries.end(), [&](const Query& a, const Query& b) {
+    int blockA = a.l / blockSize;
+    int blockB = b.l / blockSize;
+    if (blockA != blockB)
+        return blockA < blockB;
+    return a.r < b.r;
+});
+
+vector<int> freq(maxValue + 1);
+int distinct = 0;
+int left = 0, right = -1; // пустой текущий отрезок
+
+auto add = [&](int pos) {
+    if (freq[a[pos]]++ == 0)
+        ++distinct;
+};
+auto remove = [&](int pos) {
+    if (--freq[a[pos]] == 0)
+        --distinct;
+};
+
+for (const Query& q : queries) {
+    while (right < q.r)
+        add(++right);
+    while (left < q.l)
+        remove(left++);
+    while (left > q.l)
+        add(--left);
+    // Для количества различных значений ответ равен distinct.
+    answer[q.id] = distinct;
+}
+\end{minted}
+
+\paragraph{Оценка сложности.}
+\(O(q\sqrt{n} + n\sqrt{n})\)
+
+

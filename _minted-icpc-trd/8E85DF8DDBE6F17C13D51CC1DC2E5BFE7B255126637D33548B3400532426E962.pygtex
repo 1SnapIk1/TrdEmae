@@ -1,0 +1,9 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{n}{ll}\PYG{+w}{ }\PYG{n+nf}{rev}\PYG{p}{(}\PYG{n}{ll}\PYG{+w}{ }\PYG{n}{a}\PYG{p}{,}\PYG{n}{ll}\PYG{+w}{ }\PYG{n}{m}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{    }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{a}\PYG{o}{==}\PYG{l+m+mi}{1}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{k}{return}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{;}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{    }\PYG{k}{return}\PYG{+w}{ }\PYG{p}{(}\PYG{l+m+mi}{1\PYGZhy{}1ll}\PYG{o}{*}\PYG{n}{rev}\PYG{p}{(}\PYG{n}{m}\PYG{o}{\PYGZpc{}}\PYG{n}{a}\PYG{p}{,}\PYG{n}{a}\PYG{p}{)}\PYG{o}{*}\PYG{n}{m}\PYG{p}{)}\PYG{o}{/}\PYG{n}{a}\PYG{o}{+}\PYG{n}{m}\PYG{p}{;}
+\PYG{p}{\PYGZcb{}}
+\PYG{c+c1}{//рааботает без простого модуля}
+\end{Verbatim}

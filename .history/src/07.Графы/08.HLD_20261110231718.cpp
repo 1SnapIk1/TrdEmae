@@ -1,0 +1,26 @@
+vector<int> g[maxn];
+int s[maxn], p[maxn], tin[maxn], tout[maxn];
+int head[maxn]; // «голова» тяжелого пути, которому принадлежит v
+int t = 0;
+
+void sizes(int v = 0) {
+    s[v] = 1;
+    for (int &u : g[v]) {
+        sizes(u);
+        s[v] += s[u];
+        if (s[u] > s[g[v][0]])
+            // &u -- это ссылка, так что её легально использовать при swap-е
+            swap(u, g[v][0]);
+    }
+}
+
+void hld(int v = 0) {
+    tin[v] = t++;
+    for (int u : g[v]) {
+        // если это тяжелый ребенок -- его next нужно передать
+        // в противном случае он сам является головой нового пути
+        head[u] = (u == g[v][0] ? head[v] : u);
+        hld(u);
+    }
+    tout[v] = t;
+}

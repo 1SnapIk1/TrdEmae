@@ -1,0 +1,1 @@
+g++ -DLOCAL -fsanitize=address,leak,undefined -g a.cpp -o a

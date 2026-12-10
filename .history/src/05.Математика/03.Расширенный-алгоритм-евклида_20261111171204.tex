@@ -1,0 +1,60 @@
+% Фрагмент без преамбулы: подключается через \input{...}.
+% Нужны пакеты: amsmath, minted.
+
+Расширенный алгоритм Евклида для чисел $a$ и $b$ находит
+$g = \gcd(a, b)$ и целые $x, y$ такие, что
+\[
+  a \cdot x + b \cdot y = g .
+\]
+Решений бесконечно много: если $(x, y)$"--- решение, то
+$(x + k \cdot \tfrac{b}{g},\; y - k \cdot \tfrac{a}{g})$ при любом целом $k$
+тоже решение.
+у
+\paragraph{Идея.}
+Пусть для пары $(b,\; a \bmod b)$ уже найдены $x'$ и $y'$:
+\[
+  b \cdot x' + (a \bmod b) \cdot y' = g .
+\]
+Так как $a \bmod b = a - \lfloor a / b \rfloor \cdot b$, получаем
+\[
+  a \cdot y' + b \cdot \bigl(x' - \lfloor a / b \rfloor \cdot y'\bigr) = g .
+\]
+Значит, для пары $(a, b)$ подходят
+$x = y'$ и $y = x' - \lfloor a / b \rfloor \cdot y'$.
+База рекурсии: $b = 0$, тогда $g = a$, $x = 1$, $y = 0$.
+Время работы: $O(\log \min(a, b))$.
+
+\begin{minted}{cpp}
+// возвращает gcd(a, b), a*x + b*y = gcd
+ll egcd(ll a, ll b, ll &x, ll &y) {
+    if (b == 0) { x = 1; y = 0; return a; }
+    ll x1, y1;
+    ll g = egcd(b, a % b, x1, y1);
+    x = y1;
+    y = x1 - (a / b) * y1;
+    return g;
+}
+\end{minted}
+
+\paragraph{Обратный элемент по модулю.}
+Если $\gcd(a, m) = 1$, то из $a \cdot x + m \cdot y = 1$ получаем
+$a \cdot x \equiv 1 \pmod m$, то есть $a^{-1} \equiv x \pmod m$.
+
+\begin{minted}{cpp}
+ll inv(ll a, ll m) {      // -1, если обратного нет
+    ll x, y;
+    if (egcd(a, m, x, y) != 1) return -1;
+    return (x % m + m) % m;
+}
+\end{minted}
+
+\paragraph{Диофантово уравнение $a x + b y = c$.}
+Решение в целых числах существует тогда и только тогда, когда
+$g = \gcd(a, b)$ делит $c$. Тогда достаточно умножить найденные $x, y$
+на $c / g$:
+$x_0 = x \cdot \tfrac{c}{g}$, $y_0 = y \cdot \tfrac{c}{g}$.
+Все решения имеют вид
+\[
+  x = x_0 + k \cdot \tfrac{b}{g}, \qquad
+  y = y_0 - k \cdot \tfrac{a}{g}, \qquad k \in \mathbb{Z}.
+\]

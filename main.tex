@@ -1,0 +1,45 @@
+\documentclass[landscape, 8pt, a4paper, oneside, twocolumn]{extarticle}
+\usepackage{kotex}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{import}
+\usepackage{commath}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{ifthen}
+\usepackage{teamnote}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{titlesec}
+
+
+\DeclareMathOperator{\arccot}{arccot}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+
+\teamnote{\today}{Петрозаводский ГУ: Макаров, Петухова, Полянский}
+
+\usepackage{pgfpages}
+
+
+\newcommand{\includescript}[2]{%
+    \subsection{#1}%
+    \lstinputlisting[breaklines=true]{#2}%
+}
+\newcommand{\includetex}[2]{%
+    \subsection{#1}%
+    \input{#2}%
+}
+
+
+\begin{document}
+
+\tableofcontents
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\input{contents.tex}
+
+
+\end{document}
